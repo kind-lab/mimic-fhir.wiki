@@ -39,3 +39,16 @@ spring:
 - Run `mvn jetty:run` and it will initialize the postgres DB  
   - First run after setting up postgres DB will be longer ( ~15 min) 
   - Second run will be fairly quick (<5 min) 
+
+## Useful tables in HAPI FHIR DB
+- HAPI FHIR DB stores packages, valuesets, codesystems and resources 
+- Useful tables https://hapifhir.io/hapi-fhir/docs/server_jpa/schema.html  
+  - Hfj_forced_id: If a resource is added with a user defined ID, it will be referenced here 
+    - Gives you the internal resource_pid to find it in other tables 
+  - Hfj_resource: Where every resource is stored 
+    - All the resource content is hashed with SHA-256 
+    - Has date of last updated 
+  - Hfj_res_ver: Contains text from the resources, encoded 
+    - Use res_id to find a specific resource 
+    - The resource is serialied using FHIR JSON encoding and then compressed into a byte stream using GZIP compression. (so not readable in postgres, must be decoded in Java pipe) 
+  - Hfj_res_link: Links from a resource to other resources 
