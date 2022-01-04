@@ -8,7 +8,7 @@ The HAPI FHIR server is used to process the FHIR resources and bundles.
 ## Validating resources against FHIR Server
 Use the notebook [fhir_server_commands.ipynb](https://github.com/kind-lab/mimic-fhir/blob/fhir-server-testing/notebooks/fhir_server_commands.ipynb) to validate resources
 
-## Updating the implementation guide to validate against
+## Updating the implementation guide from a package on packages.fhir.org
 Add reference implementation guides:
 - Update the src/main/resources/application.yaml, add desired implementation guide:
 - Example yaml update for implementation guide:     
@@ -19,6 +19,25 @@ hapi:
       us-core:
         name: hl7.fhir.us.core
         version: 4.0.0
+```
+## Updating the implementation guide from a package stored on Github
+Simplifier only allows one package with their free account, so as we expand FHIR work it would become a limitation. (Payed account is around ~$3000 a year)
+The alternative is to generate the package using SUSHI and then storing the package in Github
+1. Generate package.tgz with SUSHI
+- Follow the guide from [FSH School](https://fshschool.org/docs/sushi/running/)
+- In short run the two scripts `_updatePublisher.sh` and `_genonce.sh` inside your SUSHI project
+- package.tgz is generated to the output folder
+2. Upload package.tgz to your Github repository
+3. Update the src/main/resources/application.yaml, add reference to Github implementation guide:
+  - copy the url from your Github repo for the package download
+```yaml
+hapi:
+  fhir:
+    implementationguides:
+      test-package:
+        url: https://github.com/kind-lab/test-package/raw/main/test-pacakge-0.1.0.tgz
+        name: test-package
+        version: 0.1.0
 ```
 ## Attaching a postgres DB
 Default HAPI FHIR will use a H2 database stored in a local file in the project. To set up a postgres DB:
