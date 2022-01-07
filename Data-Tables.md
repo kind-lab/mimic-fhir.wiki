@@ -24,7 +24,7 @@ MedicationAdministration | emar, inputevents
 MedicationRequest | pharmacy
 Observation (more subprofiles will be created) | datetimeevents, chartevents, outputevents
 ObservationLabs | labevents
-ObservationMicro | microbiology
+ObservationMicro | microbiologyevents
 Patient | patients
 Procedure | procedures_icd, procedureevents
 
@@ -37,8 +37,8 @@ The diagnosis_icd table from MIMIC is used as source for the Condition resource.
 For diagnosis_icd, `hadm_id`, `seq_num`, and `icd_code`were used to generate the uuid.
 
 ### Assumptions
-- ClinicalStatus all set to "active".
-- Category all set to "encounter-diagnosis".
+- Condition `clinicalStatus` all set to "active".
+- Condition `category` all set to "encounter-diagnosis".
 
 ## Encounter
 Both admissions and icustays were used to generate the Encounter resource. Distinct namespaces were used to generate the uuids for the two tables to avoid overlap in uuids.
@@ -91,7 +91,7 @@ The `pharmacy_id` was used.
 - MedicationRequest `intent` set to a fixed value 'order'
 
 ## Observation
-MIMIC's chartevents, datetimeevents, and outputevents tables were used to generate the Observation resource. Subprofiles of the Observation resource will need to be created to fully capture and validate the information in the tables.
+MIMIC's chartevents, datetimeevents, and outputevents tables were used to generate the Observation resource. Subprofiles of the Observation resource will need to be created to fully capture and validate the information in the tables. Distinct namespaces were used to generate the uuids for the tables to avoid overlap in uuids.
 
 ### Variables used to generate UUID
 For chartevents, `stay_id`, `charttime`, `itemid`, and `value` were used.
@@ -147,7 +147,8 @@ The `subject_id` was used.
 
 
 ## Procedure
-The procedures_icd and procedureevents tables from MIMIC are used to create the Procedure resource.
+Both procedures_icd and procedureevents tables were used to generate the Procedure resource. Distinct namespaces were used to generate the uuids for the two tables to avoid overlap in uuids.
+
 
 ### Variables used to generate UUID
 For procedures_icd, `hadm_id`, `seq_num`, `icd_code` are used.
