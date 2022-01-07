@@ -111,10 +111,44 @@ The labevents table is used to generate the ObservationLabs resource.
 The `labevent_id` was used.
 
 ### Assumptions
-- Observaiton `effectiveTime` using charttime, not storetime (there was a note that chartime is significantly earlier than the result so may not be as useful as it seems).
+- Observation `effectiveTime` using charttime, not storetime (there was a note that chartime is significantly earlier than the result so may not be as useful as it seems).
 - Observation `issued` is storing MIMIC `storetime` when avaialble.
 - Observation `status` set to 'final' for all observations.
 - Observaiton `category` set to 'laboratory' for all observations.
 
-## ObsevationMicro
+## ObservationMicro
+MIMIC's microbiologyevents table is used to generate the three ObservationMicro resources. The three resources are for microbiology tests, organisms, and susceptibility. The structure is test -> organisms -> susceptiblity with the FHIR variables `derivedFrom` pointing to the parent resource and `hasMember` pointing to the child resources.
 
+### Variables used to generate UUID
+For ObservationMicro tests, `micro_specimen_id`, and `test_itemid` are used.
+For ObservationMicro organisms, `micro_specimen_id`, 'test_itemid`, and `org_itemid` are used.
+For ObservationMicro susceptibility, `micro_specimen_id`, `org_itemid`, `isolate_num`, and `ab_itemid` are  used.
+
+### Assumptions
+- Distinct organisms are assigned as `hasMember` for ObservationMicro test resources
+- `charttime` used to set `effectiveDateTime` in ObservationMicro test resource
+- `storetime` used to set `effectiveDateTime` in ObservationMicro susceptibility resource
+
+## Organization
+A single organization resource was created for all of MIMIC. The Beth Israel Deaconess Medical Center is the sole organization that all patients reference back to.
+
+## Patient
+MIMIC's patient table is the primary source for the FHIR Patient resource. The admissions and transfers table are also used to fill in some demographic information.
+
+### Variables used to generate UUID
+The `subject_id` was used.
+
+### Assumptions
+- Birthdate was calculated use transfer.intime since the admission.admittime was not always present for a patient but at least one transfer.intime was
+- Race/ethnicity are both mapped to the same thing, will need to add some logic for race
+- Birthsex just pulls in gender
+- Patient name is set to 'Patient_<subject_id>'
+
+
+
+## Procedure
+The procedures_icd and procedureevents tables from MIMIC are used to create the Procedure resource.
+
+### Variables used to generate UUID
+For procedures_icd, `hadm_id`, `seq_num`, `icd_code` are used.
+For procedureevents, `stay_id`, `orderid`, and `itemid` are used.
