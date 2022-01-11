@@ -96,6 +96,7 @@ MIMIC's chartevents, datetimeevents, and outputevents tables were used to genera
 ### Variables used to generate UUID
 For chartevents, `stay_id`, `charttime`, `itemid`, and `value` were used.
 For datetimeevents, `stay_id`, `charttime`, `itemid` were used.
+
 For outputevents, `stay_id`, `charttime`, `itemid` were used.
 
 ### Assumptions
@@ -139,7 +140,7 @@ MIMIC's patient table is the primary source for the FHIR Patient resource. The a
 The `subject_id` was used.
 
 ### Assumptions
-- Birthdate was calculated use transfer.intime since the admission.admittime was not always present for a patient but at least one transfer.intime was
+- Birthdate was calculated use transfers.intime since the admissions.admittime was not always present for a patient but at least one transfers.intime was
 - Race/ethnicity are both mapped to the same thing, will need to add some logic for race
 - Birthsex just pulls in gender
 - Patient name is set to 'Patient_<subject_id>'
