@@ -152,5 +152,5 @@ Both procedures_icd and procedureevents tables were used to generate the Procedu
 
 
 ### Variables used to generate UUID
-For procedures_icd, `hadm_id` and `seq_num` are used.
+For procedures_icd, `hadm_id`, `seq_num`, and `icd_code` are used.
 For procedureevents, `stay_id`, `orderid`, and `itemid` are used.
