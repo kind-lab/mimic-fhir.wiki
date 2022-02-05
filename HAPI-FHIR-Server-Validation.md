@@ -1,13 +1,23 @@
 # HAPI FHIR Server Validation
-The HAPI FHIR server is used to process the FHIR resources and bundles. 
+The HAPI FHIR server is used to process the FHIR resources and bundles. Follow steps 1 and 2 to get up and running validation.
 
-## Set up FHIR SERVER locally:
-- Git clone the hapi-fhir-jpaserver-start
-- Start the HAPI FHIR server from the command line by running: mvn jetty:run
+## 1. Set up FHIR server locally:
+- **Clone HAPI**: Git clone the fork of the [hapi-fhir-jpaserver-starter](https://github.com/kind-lab/hapi-fhir-jpaserver-starter.git)
+  - Switch to the `mimic-package` branch. This branch configures the connection to the mimic fhir package and the HAPI backend to postgres
+- **HAPI backend**: Create the Postgres database for HAPI fhir to use. Run `CREATE DATABASE hapi_r4` from the psql terminal.
+- **Launch HAPI**: Now start the HAPI server by running `mvn jetty:run` from the terminal at the top level of the hapi-fhir-jpaserver-starter repo
+  - The startup will take 5-10 minutes the first time
+- **Load terminology**: Post terminology onto the server. The HAPI fhir server does not fully load the terminology from the mimic package, so we need to post them. Using the [post_terminology](https://github.com/kind-lab/mimic-fhir/blob/fhir_validation/notebooks/post_terminology.py) script, post all the MIMIC CodeSystems and Valuesets
+  - Before running the script, clone [mimic-profiles](https://github.com/kind-lab/mimic-profiles). This is the source of all the MIMIC terminology (**NOTE** we should debate putting the all the terminology into the mimic-fhir package, but it's nice to have just one source)
+  - The `post_terminology` script relies on you having the [mimic-profiles](https://github.com/kind-lab/mimic-profiles) repo locally. You will need to update the path to mimic-profiles in `post_terminology`.
+  - The HAPI server does not automatically expand the posted terminology. There is a background operation that will run and expand them. Typically after 5 minutes after posting this will start.
 
-## Validating resources against FHIR Server
-Use the notebook [fhir_server_commands.ipynb](https://github.com/kind-lab/mimic-fhir/blob/fhir-server-testing/notebooks/fhir_server_commands.ipynb) to validate resources
+## 2. Validation Tests against HAPI FHIR server
+There is a [test](https://github.com/kind-lab/mimic-fhir/tree/fhir_validation/tests) folder for all the validation tests we have created for mimic-fhir. To run the tests there are two steps
+- Create conda environment with the [environment.yaml](https://github.com/kind-lab/mimic-fhir/blob/fhir_validation/environment.yml)
+- Run pytest in the tests folder. Ensure that the HAPI fhir server is running when you launch this!
 
+# Additional configurations for HAPI server
 ## Updating the implementation guide (IG)
 ### Update IG from a package on packages.fhir.org
 Add reference implementation guides:
