@@ -19,7 +19,8 @@ There are two main types of medicationRequest, hosp and icu coming from MIMIC. T
   - *prescriptions*: This is the primary source for medicationRequest
   - *pharmacy*: The pharmacy table supplements the prescriptions table with some timing information for the prescription
   - *emar*: Medication usage starts with a medicationRequest, but sometimes in emar there is no link to a pharmacy_id. In this case the medication is already present in the emar table (often basic IV meds). This accounts for about ~4 million med requests
-  - *poe*: There are about ~150,000 emar events that have no pharmacy_id, and no medication specified. In these cases the poe order specifies the majority of the time (other than ~50) that IV/TPN is being used. A basic medicationRequest resource is made with IV/TPN as the medication requested
+  - *poe*: There are about ~150,000 emar events that have no pharmacy_id, and no medication specified. In these cases the poe order specifies the majority of the time (other than ~50) that IV/TPN is being used. A basic medicationRequest resource is made with IV/TPN as the medication requested. 
+    - BUT the IV events have lots of different medication being delivered... some `product_description` are filled in *emar_detail*. Maybe these events just don't have a medication request. If no pharmacy/prescriptions then no medicationRequest? Since it is more of a direct medicationAdministration
 - icu tables
   - *inputevents*
 
