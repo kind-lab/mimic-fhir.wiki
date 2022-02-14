@@ -11,8 +11,24 @@ The hospital medicine workflow prescribe -> dispense -> administer in FHIR becom
  TO DO
 
 
+## MediationRequest Notes
+The primary identifier for medicationRequest is pharmacy_id, but if not present the poe_id is used.
+
+There are two main types of medicationRequest, hosp and icu coming from MIMIC. The tables used for each are:
+- hosp tables
+  - prescriptions: This is the primary source for medicationRequest
+  - pharmacy: The pharmacy table supplements the prescriptions table with some timing information for the prescription
+  - emar: Medication usage starts with a medicationRequest, but sometimes in emar there is no link to a pharmacy_id. In this case the medication is already present in the emar table (often basic IV meds). This accounts for about ~4 million med requests
+  - poe: There are about ~150,000 emar events that have no pharmacy_id, and no medication specified. In these cases the poe order specifies the majority of the time (other than ~50) that IV/TPN is being used. A basic medicationRequest resource is made with IV/TPN as the medication requested
+- icu tables
+  - inputevents
+
+ 
+
+
 ## Medication codes/identifier
 - In *emar* when there is no reference to medication, the poe order_type is used. This is for IV/TPN primarily. There are ~1,300,000 *emar* events with null medication and all but 46 are IV/TPN.
+
 
 
 
