@@ -29,6 +29,7 @@ There are two main types of medicationRequest, hosp and icu coming from MIMIC. T
 Remaining issues/to do:
 - No clear way to set source table for information. Would be nice to say that the poe table was the source for the request or the prescriptions table was the source. Need to look more into Provenance
 - What to do with emar events with no pharmacy_id or medication? Currently no medication request
+- `dose_val_rx` from *prescriptions* contains ranges and some free text (ie to, mg, various units). Can grab lower ranges but for free text ones potentially just omit for now
 
  
 
