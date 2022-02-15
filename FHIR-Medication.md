@@ -25,13 +25,25 @@ There are two main types of medicationRequest, hosp and icu coming from MIMIC. T
   - *inputevents*
 
 
-
 Remaining issues/to do:
 - No clear way to set source table for information. Would be nice to say that the poe table was the source for the request or the prescriptions table was the source. Need to look more into Provenance
 - What to do with emar events with no pharmacy_id or medication? Currently no medication request
 - `dose_val_rx` from *prescriptions* contains ranges and some free text (ie to, mg, various units). Can grab lower ranges but for free text ones potentially just omit for now
 
- 
+
+## MedicationDispense Notes
+Medication dispenses are based on the *pharmacy* table with some connections to *emar_detail*. Notes:
+- Medication dispense are only generated for pharmacy_id that have a non NULL medication value
+- The primary key for the medication dispense is the `pharmacy_id`
+- MedicationRequest was linked by `pharmacy_id` being converted to uuid for medreq
+- MedicationAdminstration are linked to medicationDispense through *emar_detail*
+  - Grouped *emar_detail* rows that had dose delivered (so not rows with NULL value for parent_field_ordinal)
+
+
+Remaining issues/to do:
+- Incorporate NULL medication through poe potentially. Or look into *emar_detail* `product_description` since it is often filled with IV medication
+- Do we need separate source id for MedicationRequest and MedicationDispsense? They both use `pharmacy_id` but generate unique uuid in mimic-fhir since they use different namespaces 
+
 
 
 ## Medication codes/identifier
