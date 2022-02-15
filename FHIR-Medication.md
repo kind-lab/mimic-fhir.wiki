@@ -45,6 +45,17 @@ Remaining issues/to do:
 - Do we need separate source id for MedicationRequest and MedicationDispsense? They both use `pharmacy_id` but generate unique uuid in mimic-fhir since they use different namespaces 
 - Medication is currently pulled from *pharmacy* but that does not account for medication mixes seen in *prescriptions*. Link with pharmacy_id and construct medication mixes to properly reference
 
+## MedicationAdministration Notes
+MedicationAdministration is based on the *emar_detail* table, there will be a separate entry for ICU medadmin. Notes:
+- `dose_given` is used for the dosage.dose in fhir but the mimic column has non-numeric values for some
+  - only ~70,000 are non-numeric out of ~27 million so a minority
+    - ~24,000 are N, INI with `product_amount_given` storing actual dose information. Map these
+    - ~46,000 have only a `dose_given` with an NULL `dose_given_unit`. These values mostly have the unit typed in the `dose_given`. Omit for now
+  - For those non-numeric values it is often just free text of units (ie mg, drop, mL) or fully typed out dose (ie one gtt)
+
+
+Remaining issues/to do:
+- `dose_given` values with free text parse these. About 46,000 to clean up
 
 
 ## Medication codes/identifier
