@@ -43,6 +43,7 @@ Medication dispenses are based on the *pharmacy* table with some connections to 
 Remaining issues/to do:
 - Incorporate NULL medication through poe potentially. Or look into *emar_detail* `product_description` since it is often filled with IV medication
 - Do we need separate source id for MedicationRequest and MedicationDispsense? They both use `pharmacy_id` but generate unique uuid in mimic-fhir since they use different namespaces 
+- Medication is currently pulled from *pharmacy* but that does not account for medication mixes seen in *prescriptions*. Link with pharmacy_id and construct medication mixes to properly reference
 
 
 
