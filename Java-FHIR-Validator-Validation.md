@@ -1,5 +1,5 @@
 # Java FHIR Validator
-The Java FHIR Validator is the endorsed validator for FHIR. It is developed and maintained by Grahame Grieve.
+The Java FHIR Validator is the endorsed validator for FHIR. It is developed and maintained by Grahame Grieve. The validator is designed as a standalone validator for resources, not CodeSystems or Valuesets.
 
 ## Reason to use Java Validator vs HAPI
 For rapid development of the resources in Postgres, validating resources individually with the Java validator is quicker than HAPI.
@@ -30,7 +30,7 @@ The process so far is:
 - In test_server_commands.py, each resource will call the validator and pass the json filename
   - To avoid all the processes calling in order, I added pytest.mark.order to make calls sequential
 
-The value in the Java validator is more in the inidividual resource validation as development is occurring, so pytest could still work as that platform if you just run individual resource tests.
+The value in the Java validator is more in the inidividual resource validation as development is occurring, so pytest could still work as that platform if you just run individual resource tests. As well since the java validator is meant for resources, the pytests for codesystem and valueset are not possible with the validator.
   
 
 
