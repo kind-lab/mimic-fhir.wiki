@@ -23,14 +23,17 @@ Using the command line interface, you can call the validator:
 ## Validation on all resources via pytest
 This is still in development. The major issue here is there is one jar file for the validator but pytest tries to run everything in parallel. To handle that I have sequentially ordered the pytests for resources. Total runtime is ~20 minutes, versus HAPI is ~5 minutes
 
-The process so far is:
+The process:
+- Download the [Java validator](https://github.com/hapifhir/org.hl7.fhir.core/releases/latest/download/validator_cli.jar) 
+- Generate the latest mimic-profiles implementation guide using Sushi
 - Update .env file to point to your local java validator and implementation guide
 - In conftest.py a flag has been added to flip between HAPI and JAVA validators
 - In conftest.py, each resource will be output to a file if the validator flag is set
 - In test_server_commands.py, each resource will call the validator and pass the json filename
   - To avoid all the processes calling in order, I added pytest.mark.order to make calls sequential
+- The test_valueset and test_codesystem tests will all fail with the java validator since there is no mechanism to validate codes
 
-The value in the Java validator is more in the inidividual resource validation as development is occurring, so pytest could still work as that platform if you just run individual resource tests. As well since the java validator is meant for resources, the pytests for codesystem and valueset are not possible with the validator.
+The value in the Java validator is more in the individual resource validation as development is occurring, so pytest could still work as that platform if you just run individual resource tests. As well since the java validator is meant for resources, the pytests for codesystem and valueset are not possible with the validator.
   
 
 
