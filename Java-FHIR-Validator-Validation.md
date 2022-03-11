@@ -13,12 +13,31 @@ For a single file the Java validator is great. To get started complete the pre-v
 There are four steps needed to set up before running the validator:
 1. Download the [Java validator](https://github.com/hapifhir/org.hl7.fhir.core/releases/latest/download/validator_cli.jar) 
 2. Generate the latest implementation guide using Sushi
+    * [Sushi can be installed from npm](https://github.com/FHIR/sushi/releases/): `npm install -g fsh-sushi`
 3. Output resource from Postgres to JSON
 4. Put the IG and the JSON files both in the same folder as the validator
 
+### Pre-validation setup example quickstart
+
+The below downloads the validator and prepares the mimic-fhir IG for use.
+
+```sh
+# get the validator
+cd ~/git/mimic-fhir
+wget https://github.com/hapifhir/org.hl7.fhir.core/releases/latest/download/validator_cli.jar
+# prepare the profiles
+cd ../mimic-profiles
+sushi .
+# go back and export resources from postgres
+cd ../mimic-fhir
+# TBD.
+# run validator
+java -jar validator.cli.jar <resource_file> -version 4.0 -ig <latest_ig>
+```
+
 ### Running the Java Validator
 Using the command line interface, you can call the validator:
-`java -jar validator.cli.jar <resource_file> -version 4.0 -ig <latest_ig>
+`java -jar validator.cli.jar <resource_file> -version 4.0 -ig <latest_ig>`
 
 ## Validation on all resources via pytest
 This is still in development. The major issue here is there is one jar file for the validator but pytest tries to run everything in parallel. To handle that I have sequentially ordered the pytests for resources. Total runtime is ~20 minutes, versus HAPI is ~5 minutes
