@@ -32,12 +32,12 @@ sushi .
 cd ../mimic-fhir
 # TBD.
 # run validator
-java -jar validator.cli.jar <resource_file> -version 4.0 -ig <latest_ig>
+java -jar validator_cli.jar <resource_file> -version 4.0 -ig <latest_ig>
 ```
 
 ### Running the Java Validator
 Using the command line interface, you can call the validator:
-`java -jar validator.cli.jar <resource_file> -version 4.0 -ig <latest_ig>`
+`java -jar validator_cli.jar <resource_file> -version 4.0 -ig <latest_ig>`
 
 ## Validation on all resources via pytest
 This is still in development. The major issue here is there is one jar file for the validator but pytest tries to run everything in parallel. To handle that I have sequentially ordered the pytests for resources. Total runtime is ~20 minutes, versus HAPI is ~5 minutes
