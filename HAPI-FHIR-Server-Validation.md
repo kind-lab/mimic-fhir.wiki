@@ -1,7 +1,27 @@
 # HAPI FHIR Server Validation
 The HAPI FHIR server is used to process the FHIR resources and bundles. Follow steps 1 and 2 to get up and running validation.
 
+Requires maven:
+
+* [Apache Install Page](https://maven.apache.org/install.html)
+* Mac OS X: `brew install maven`
+* Ubuntu: `sudo apt-get install maven`
+
 ## 1. Set up FHIR server locally:
+
+### Quickstart
+
+```sh
+cd ~/git/
+git clone git@github.com:kind-lab/hapi-fhir-jpaserver-starter.git@mimic-package
+cd hapi-fhir-jpaserver-starter
+createdb hapi_r4
+# (optional): edit src/main/resources/application.yaml to match your psql username/password
+mvn jetty:run
+```
+
+### Description of steps
+
 - **Clone HAPI**: Git clone the fork of the [hapi-fhir-jpaserver-starter](https://github.com/kind-lab/hapi-fhir-jpaserver-starter.git)
   - Switch to the `mimic-package` branch. This branch configures the connection to the mimic fhir package and the HAPI backend to postgres
 - **HAPI backend**: Create the Postgres database for HAPI fhir to use. Run `CREATE DATABASE hapi_r4` from the psql terminal.
