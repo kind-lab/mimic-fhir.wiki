@@ -7,7 +7,7 @@ To convert MIMIC terminology into the FHIR format there are a couple steps:
 3. Output CodeSystems and ValueSets jsons
 
 ## 1. Generate terminology tables 
-By default the terminology tables should be generated when you run the initial [create_fhir_jsons.sql](https://github.com/kind-lab/mimic-fhir/blob/main/sql/create_fhir_jsons.sql) to generate all mimic-fhir tables. If you need to rerun the terminology table generation, run [create_fhir_terminology.sql](https://github.com/kind-lab/mimic-fhir/blob/main/sql/create_fhir_terminology.sql).
+By default the terminology tables should be generated when you run the initial [create_fhir_jsons.sql](https://github.com/kind-lab/mimic-fhir/blob/main/sql/create_fhir_jsons.sql) to generate all mimic-fhir tables. If you need to rerun the terminology table generation, run [create_fhir_terminology.sql](https://github.com/kind-lab/mimic-fhir/blob/terminology_update/sql/create_fhir_terminology.sql).
 
 The *create_fhir_terminology.sql* script will call ~50 SQL scripts to generate terminology tables from the MIMIC source. As the version of MIMIC changes, this can be rerun to capture the latest MIMIC terminology in FHIR.
 
