@@ -11,6 +11,7 @@ There are two primary modes (soon to be three with terminology)
     - `--export_limit` specifies the limit of resources exported. If not specified will export all resources.
 
 An example validation call: `py_mimic_fhir validate --num_patients 5`
+
 An example validation call with export: `py_mimic_fhir validate --num_patients 5 --export`
 
 An example export call: `py_mimic_fhir export --export_limit 1`
