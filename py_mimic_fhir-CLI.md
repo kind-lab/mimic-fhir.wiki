@@ -16,7 +16,7 @@ An example validation call with export: `py_mimic_fhir validate --num_patients 5
 An example export call: `py_mimic_fhir export --export_limit 1`
 
 ## py_mimic_fhir environement variables
-Along with the main arguments that the user enters, there are expected environment variables. The user should export all environment variables found in their **.env** to the bash using `export $(grep -v '^#' .env | xargs)`. The variables pulled into py_mimic_fhir are:
+Along with the main arguments that the user enters, there are expected environment variables. The user should export all environment variables found in their *.env* to the bash using `export $(grep -v '^#' .env | xargs)`. The variables pulled into py_mimic_fhir are:
 | Argument  | Environment variable  |  Notes |
 |---|---|---|
 | --sqluser | SQLUSER | The SQL database username |
