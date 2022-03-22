@@ -10,11 +10,11 @@ There are two primary modes (soon to be three with terminology)
 2. `export` - Allows the user to export resources to file. 
     - `--export_limit` specifies the limit of resources exported. If not specified will export all resources.
 
-An example validation call: `py_mimic_fhir validate --num_patients 5`
-
-An example validation call with export: `py_mimic_fhir validate --num_patients 5 --export`
-
-An example export call: `py_mimic_fhir export --export_limit 1`
+A couple example calls:
+- Validation call: `py_mimic_fhir validate --num_patients 5`
+- Validation call with export: `py_mimic_fhir validate --num_patients 5 --export`
+- Export all: `py_mimic_fhir export`
+- Export limited amount: `py_mimic_fhir export --export_limit 1`
 
 ## py_mimic_fhir environement variables
 Along with the main arguments that the user enters, there are expected environment variables. The user should export all environment variables found in their *.env* to the bash using `export $(grep -v '^#' .env | xargs)`. The variables pulled into py_mimic_fhir are:
