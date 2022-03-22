@@ -1,0 +1,34 @@
+# py_mimic_fhir CLI
+The py_mimic_fhir package is best run using the command line interface (CLI). Individual functions can be run in the tests folder using pytest, but for normal runs the CLI should be used.
+
+## py_mimic_fhir modes
+There are two primary modes (soon to be three with terminology)
+1. `validate` - Allows the user to validate N patients
+    - `--num_patients` specifies number of patients to validate.
+    - `--export` allows user to export resources after validation completes.
+    - `--export_limit` specifies the limit of resources exported. If not specified will export all resources.
+2. `export` - Allows the user to export resources to file. 
+    - `--export_limit` specifies the limit of resources exported. If not specified will export all resources.
+
+An example validation call: `py_mimic_fhir validate --num_patients 5`
+An example validation call with export: `py_mimic_fhir validate --num_patients 5 --export`
+
+An example export call: `py_mimic_fhir export --export_limit 1`
+
+## py_mimic_fhir environement variables
+Along with the main arguments that the user enters, there are expected environment variables. The user should export all environment variables found in their **.env** to the bash using `export $(grep -v '^#' .env | xargs)`. The variables pulled into py_mimic_fhir are:
+| Argument  | Environment variable  |  Notes |
+|---|---|---|
+| --sqluser | SQLUSER | The SQL database username |
+| --sqlpass | SQLPASS | The SQL database password |
+| --dbname_mimic | DBNAME_MIMIC | The name of the mimic database locally |
+| --host | HOST | Where the database is hosted (typically localhost) |
+| --fhir_server | FHIR_SERVER | The fhir server, in our case HAPI |
+| --output_path | MIMIC_JSON_PATH | The output path for exported resources |
+| --log_path | MIMIC_FHIR_LOG_PATH | The path to the log files |
+| --dbname_hapi | DBNAME_HAPI | The name of the hapi database locally |
+
+## Debug arguments
+Currently all logging will be written to the log file, but during debugging it can be useful to output to stdout. To output to stdout just add the `--stdout` argument. A validation call with stdout would then be:
+- `py_mimic_fhir --stdout validate --num_patients 5`
+
