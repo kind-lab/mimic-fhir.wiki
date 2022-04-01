@@ -21,16 +21,17 @@ psql -f create_fhir_tables.sql
       - The mimic implementation guide is stored in the [kindlab fhir-packages](https://github.com/kind-lab/fhir-packages) repo.
     - Start the HAPI FHIR server by going to the *hapi-fhir-jpaserver-starter* folder and running: `mvn jetty:run`
       - The initial loading of hapi fhir will be around 10-15 minutes, subsequent loads will be faster
-4. Validate mimic-fhir against mimic-profiles IG  
+4. Configure py_mimic_fhir package for use
     - Before starting the py_mimic_fhir package you need to add a *.env* file in mimic-fhir to match your local settings. An example *.env.example* file is available in the folder as reference. These environment variables will be used in the next step.
       - Export these environment variables to your terminal for ease of use. Run `export $(grep -v '^#' .env | xargs)`
-    - Next get the py_mimic_fhir package setup and ready to validate
+    - Next get the py_mimic_fhir package set up
       - Move into the *mimic-fhir* folder on your local machine
       - Install the package using `pip install -e .`
+5. Validate mimic-fhir against mimic-profiles IG      
       - Validate some resources! In your terminal (with all the env variables) run: `python py_mimic_fhir validate --num_patients 5`
         - Any failed bundles will be written to your log folder specified in *.env*
 
-5. Export mimic-fhir to ndjson
+6. Export mimic-fhir to ndjson
     - Using the py_mimic_fhir package you can export all the resources on the server to ndjson
     - Run `python py_mimic_fhir export --export_limit 1`
       - `export_limit` will reduce how much is written out to file. It limits how many binaries are written out. Each binary ~1000 resources. So in this case the limit of 1 will output 1000 resources into ndjsons 
