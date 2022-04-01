@@ -19,7 +19,7 @@ The terminology tables are all stored in the schema *fhir_trm*. Each table will 
 The majority of terminology tables will just have a `code` or `code`/`display` combo. In a few select cases the ValueSet is derived from multiple CodeSystems so `system` is needed (ie ValueSet-procedure-icd is derived from CodeSystem-procedure-icd9 and CodeSystem-procedure-icd10)
 
 
-## 2. Generate CodeSystems and ValueSets using py_mimic_fhir package
+## 2. Generate CodeSystems and ValueSets
 First get the py_mimic_fhir package setup by following the instructions in step 4 of the [Quickstart](https://github.com/kind-lab/mimic-fhir/wiki/Quickstart).
 
 py_mimic_fhir has a *terminology* mode. The arguments are:
