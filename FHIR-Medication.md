@@ -72,7 +72,11 @@ MedicationAdministration is based on the *emar_detail* table, there will be a se
     - ~24,000 are N, INI with `product_amount_given` storing actual dose information. Map these
     - ~46,000 have only a `dose_given` with an NULL `dose_given_unit`. These values mostly have the unit typed in the `dose_given`. Omit for now
   - For those non-numeric values it is often just free text of units (ie mg, drop, mL) or fully typed out dose (ie one gtt)
-
+- `medicationReference` filled in depending on data present:
+    1. emar_detail.product_code
+    2. emar.medication
+    3. poe.order_type -> for TPN/IV orders
+    4. NULL -> when none of the above are present enter a null flavour for FHIR
 
 Remaining issues/to do:
 - `dose_given` values with free text parse these. About 46,000 to clean up
