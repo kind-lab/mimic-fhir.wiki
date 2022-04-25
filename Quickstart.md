@@ -27,8 +27,12 @@ psql -f create_fhir_tables.sql
     - Next get the py_mimic_fhir package set up
       - Move into the *mimic-fhir* folder on your local machine
       - Install the package using `pip install -e .`
-5. Validate mimic-fhir against mimic-profiles IG      
-      - Validate some resources! In your terminal (with all the env variables) run: `python py_mimic_fhir validate --num_patients 5`
+5a. Initialize data for first validation run of mimic-fhir
+    - The data tables for medication and organization only need to be loaded in once to your HAPI-FHIR server. To ensure these resources are loaded in, the first time you run validation you must run:
+      - `python py_mimc_fhir validate --init --num_patients=1
+      - the `init` flag is necessary to load in the data resources
+5b. Validate mimic-fhir against mimic-profiles IG      
+      - After step 5a has been run once, you can proceeded to this step to validate some resources! In your terminal (with all the env variables) run: `python py_mimic_fhir validate --num_patients 5`
         - Any failed bundles will be written to your log folder specified in *.env*
 
 6. Export mimic-fhir to ndjson
