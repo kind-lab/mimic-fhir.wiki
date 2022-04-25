@@ -6,12 +6,6 @@ A version of MIMIC-IV-on-FHIR. The scripts and packages in the repository will g
 ```sh
 git clone https://github.com/kind-lab/mimic-fhir.git
 ```
-2. Load the necessary functions used to create FHIR tables.
-```sh
-psql -f fn/fn_build_medication_identifier.sql
-psql -f fn/fn_patient_extension.sql
-psql -f fn/fn_prescriptions_medication_code.sql
-```
 2. Generate the FHIR tables by running [create_fhir_tables.sql](https://github.com/kind-lab/mimic-fhir/blob/main/sql/create_fhir_tables.sql) found in the folder `mimic-fhir/sql`
 ```sh
 psql -f create_fhir_tables.sql
