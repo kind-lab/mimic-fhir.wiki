@@ -29,7 +29,7 @@ psql -f create_fhir_tables.sql
       - The initial loading of hapi fhir will be around 10-15 minutes, subsequent loads will be faster
 4. Configure py_mimic_fhir package for use
     - Before starting the py_mimic_fhir package you need to add a *.env* file in mimic-fhir to match your local settings. An example *.env.example* file is available in the folder as reference. These environment variables will be used in the next step.
-      - Export these environment variables to your terminal for ease of use. Run `export $(grep -v '^#' .env | xargs)`
+      - Export these environment variables to your terminal for ease of use. Run `source .env`
     - Next get the py_mimic_fhir package set up
       - Move into the *mimic-fhir* folder on your local machine
       - Install the package using `pip install -e .`
