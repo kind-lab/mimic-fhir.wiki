@@ -12,13 +12,17 @@ There are three modes:
 3. `terminology` - Generate CodeSystems and ValueSets for the latest MIMIC version
     - `--version` specifies the version of the terminology. This should be synced up with the MIMIC-IV version
     - `--status` specifies the status either as draft or complete. Defaults to complete
+    - `--post` will post terminology stored in the terminology folder to the specified FHIR server
+    - `--generate_and_post` will generate all the terminology and post immediately to the FHIR server
 
 A couple example calls:
 - Validation call: `py_mimic_fhir validate --num_patients 5`
 - Validation call with export: `py_mimic_fhir validate --num_patients 5 --export`
 - Export all: `py_mimic_fhir export`
 - Export limited amount: `py_mimic_fhir export --export_limit 1`
-- Terminology call: `py_mimic_fhir terminology --version 0.4 --status complete` 
+- Terminology generation call: `py_mimic_fhir terminology --version 0.4 --status complete`
+- Terminology post call: `py_mimic_fhir terminology --post`
+- Terminology generate and post call: `py_mimic_fhir terminology --generate_and_post --version 0.4 --status complete`
 
 ## py_mimic_fhir environement variables
 Along with the main arguments that the user enters, there are expected environment variables. The user should export all environment variables found in their *.env* to the bash using `source .env`. The variables pulled into py_mimic_fhir are:
@@ -35,6 +39,4 @@ Along with the main arguments that the user enters, there are expected environme
 | --terminology_path | MIMIC_TERMINOLOGY_PATH | The directory to output terminology to |
 
 ## Debug arguments
-Currently all logging will be written to the log file, but during debugging it can be useful to output to stdout. To output to stdout just add the `--stdout` argument. A validation call with stdout would then be:
-- `py_mimic_fhir --stdout validate --num_patients 5`
-
+Currently logging will be write to both the log file and stdout.
