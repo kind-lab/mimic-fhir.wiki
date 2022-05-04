@@ -33,12 +33,13 @@ Along with the main arguments that the user enters, there are expected environme
 | --sqluser | SQLUSER | The SQL database username |
 | --sqlpass | SQLPASS | The SQL database password |
 | --dbname_mimic | DBNAME_MIMIC | The name of the mimic database locally |
-| --host | HOST | Where the database is hosted (typically localhost) |
+| --dbhost | DBHOST | Where the database is hosted (typically localhost) |
 | --fhir_server | FHIR_SERVER | The fhir server, in our case HAPI |
 | --output_path | MIMIC_JSON_PATH | The output path for exported resources |
 | --log_path | MIMIC_FHIR_LOG_PATH | The path to the log files |
 | --dbname_hapi | DBNAME_HAPI | The name of the hapi database locally |
 | --terminology_path | MIMIC_TERMINOLOGY_PATH | The directory to output terminology to |
+| --err_path | MIMIC_FHIR_LOG_PATH | The directory for logs to be stored |
 
 ## Debug arguments
 Currently logging will be write to both the log file and stdout.
