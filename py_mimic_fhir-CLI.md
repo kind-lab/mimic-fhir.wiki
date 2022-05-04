@@ -12,7 +12,7 @@ There are three modes:
     - `--export_limit` specifies the limit of resources exported. If not specified will export all resources.
 3. `terminology` - Generate CodeSystems and ValueSets for the latest MIMIC version
     - `--version` specifies the version of the terminology. This should be synced up with the MIMIC-IV version
-    - `--status` specifies the status either as draft or complete. Defaults to complete
+    - `--status` specifies the status either as draft or complete. Defaults to draft
     - `--post` will post terminology stored in the terminology folder to the specified FHIR server
     - `--generate_and_post` will generate all the terminology and post immediately to the FHIR server
 
