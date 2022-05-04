@@ -7,6 +7,7 @@ There are three modes:
     - `--num_patients` specifies number of patients to validate.
     - `--export` allows user to export resources after validation completes.
     - `--export_limit` specifies the limit of resources exported. If not specified will export all resources.
+    - `--rerun` flag to rerun failed bundles 
 2. `export` - Allows the user to export resources to file. 
     - `--export_limit` specifies the limit of resources exported. If not specified will export all resources.
 3. `terminology` - Generate CodeSystems and ValueSets for the latest MIMIC version
@@ -18,6 +19,7 @@ There are three modes:
 A couple example calls:
 - Validation call: `py_mimic_fhir validate --num_patients 5`
 - Validation call with export: `py_mimic_fhir validate --num_patients 5 --export`
+- Re-validate failed bundles: `py_mimic_fhir validate --rerun`
 - Export all: `py_mimic_fhir export`
 - Export limited amount: `py_mimic_fhir export --export_limit 1`
 - Terminology generation call: `py_mimic_fhir terminology --version 0.4 --status complete`
