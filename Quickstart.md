@@ -27,17 +27,22 @@ psql -f create_fhir_tables.sql
     - Next get the py_mimic_fhir package set up
       - Move into the *mimic-fhir* folder on your local machine
       - Install the package using `pip install -e .`
-5. Load reference data bundles into HAPI-FHIR using py_mimic_fhir
+5. Post terminology to HAPI-FHIR using py_mimic_fhir
+    - The default load of HAPI-FHIR with the mimic implementation guide does not fully expand all terminology. To ensure full expansion, we need to post the terminology directly. To do this
+      - Ensure the environment variable `MIMIC_TERMINOLOGY_PATH` is set and pointing to the latest terminology files from mimic-profiles
+      - Run the terminology post command in py_mimic_fhir: `python py_mimic_fhir terminology --post`
+
+6. Load reference data bundles into HAPI-FHIR using py_mimic_fhir
     - Initialize data on the HAPI-FHIR server, so patient bundles can reference the data resources
     - The data tables for medication and organization only need to be loaded in once to your HAPI-FHIR server. To ensure these resources are loaded in, the first time you run mimic-fhir you must run:
         - `python py_mimc_fhir validate --init`
-6. Validate mimic-fhir 
+7. Validate mimic-fhir 
     a. 
     b. Validate mimic-fhir against mimic-profiles IG      
       - After step 5a has been run once, you can proceeded to this step to validate some resources! In your terminal (with all the env variables) run: `python py_mimic_fhir validate --num_patients 5`
         - Any failed bundles will be written to your log folder specified in *.env*
 
-7. Export mimic-fhir to ndjson
+8. Export mimic-fhir to ndjson
     - Using the py_mimic_fhir package you can export all the resources on the server to ndjson
     - Run `python py_mimic_fhir export --export_limit 1`
       - `export_limit` will reduce how much is written out to file. It limits how many binaries are written out. Each binary ~1000 resources. So in this case the limit of 1 will output 1000 resources into ndjsons 
