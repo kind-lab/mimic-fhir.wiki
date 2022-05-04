@@ -24,7 +24,7 @@ A couple example calls:
 - Export limited amount: `py_mimic_fhir export --export_limit 1`
 - Terminology generation call: `py_mimic_fhir terminology --version 0.4 --status complete`
 - Terminology post call: `py_mimic_fhir terminology --post`
-- Terminology generate and post call: `py_mimic_fhir terminology --generate_and_post --version 0.4 --status complete`
+- Terminology generate and post call: `py_mimic_fhir terminology --generate_and_post --version 0.4`
 
 ## py_mimic_fhir environement variables
 Along with the main arguments that the user enters, there are expected environment variables. The user should export all environment variables found in their *.env* to the bash using `source .env`. The variables pulled into py_mimic_fhir are:
