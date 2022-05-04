@@ -30,6 +30,14 @@ An example call is: `py_mimic_fhir terminology --version 0.4 --status complete`.
 
 The terminology systems are written out as json to the MIMIC_TERMINOLOGY_PATH specified in your [.env](https://github.com/kind-lab/mimic-fhir/blob/main/.env.example)).
 
+## 3. Post CodeSystems and ValueSets to server
+With HAPI-FHIR it is necessary to post the terminology to properly expand all the ValueSets. To do so, use py_mimic_fhir:
+- `py_mimic_fhir terminology --post`
+
+As well if you want to generate and post the terminology immediately you can use the command:
+- `py_mimic_fhir terminology --generate_and_post`
+
+
 ### Terminology extra notes
 The majority of mimic-fhir's ValueSets are just references to the whole source CodeSystem. There are 2 scenarios where this is different:
 1. ValueSet is subset of CodeSystem
