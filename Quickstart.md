@@ -36,10 +36,8 @@ psql -f create_fhir_tables.sql
     - Initialize data on the HAPI-FHIR server, so patient bundles can reference the data resources
     - The data tables for medication and organization only need to be loaded in once to your HAPI-FHIR server. To ensure these resources are loaded in, the first time you run mimic-fhir you must run:
         - `python py_mimc_fhir validate --init`
-7. Validate mimic-fhir 
-    a. 
-    b. Validate mimic-fhir against mimic-profiles IG      
-      - After step 5a has been run once, you can proceeded to this step to validate some resources! In your terminal (with all the env variables) run: `python py_mimic_fhir validate --num_patients 5`
+7. Validate mimic-fhir against mimic-profiles IG      
+    - After step 6 has been run once, you can proceeded to this step to validate some resources! In your terminal (with all the env variables) run: `python py_mimic_fhir validate --num_patients 5`
         - Any failed bundles will be written to your log folder specified in *.env*
 
 8. Export mimic-fhir to ndjson
