@@ -8,6 +8,7 @@ There are three modes:
     - `--export` allows user to export resources after validation completes.
     - `--export_limit` specifies the limit of resources exported. If not specified will export all resources.
     - `--rerun` flag to rerun failed bundles 
+    - `--cores` allows the user to specify how many cores to use in parallel processing, default to single core
 2. `export` - Allows the user to export resources to file. 
     - `--export_limit` specifies the limit of resources exported. If not specified will export all resources.
 3. `terminology` - Generate CodeSystems and ValueSets for the latest MIMIC version
@@ -20,11 +21,13 @@ A couple example calls:
 - Validation call: `py_mimic_fhir validate --num_patients 5`
 - Validation call with export: `py_mimic_fhir validate --num_patients 5 --export`
 - Re-validate failed bundles: `py_mimic_fhir validate --rerun`
+- Validate in parallel: `py_mimic_fhir validate --num_patients=40 --cores=4`
 - Export all: `py_mimic_fhir export`
 - Export limited amount: `py_mimic_fhir export --export_limit 1`
 - Terminology generation call: `py_mimic_fhir terminology --version 0.4 --status complete`
 - Terminology post call: `py_mimic_fhir terminology --post`
 - Terminology generate and post call: `py_mimic_fhir terminology --generate_and_post --version 0.4`
+
 
 ## py_mimic_fhir environement variables
 Along with the main arguments that the user enters, there are expected environment variables. The user should export all environment variables found in their *.env* to the bash using `source .env`. The variables pulled into py_mimic_fhir are:
