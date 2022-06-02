@@ -29,7 +29,7 @@ A couple example calls:
 - Terminology generate and post call: `py_mimic_fhir terminology --generate_and_post --version 0.4`
 
 
-## py_mimic_fhir environement variables
+## py_mimic_fhir environment variables
 Along with the main arguments that the user enters, there are expected environment variables. The user should export all environment variables found in their *.env* to the bash using `source .env`. The variables pulled into py_mimic_fhir are:
 | Argument  | Environment variable  |  Notes |
 |---|---|---|
