@@ -114,7 +114,7 @@ For outputevents, `stay_id`, `charttime`, `itemid` were used.
 ### Assumptions
 - chartevents
   - No real primary key, so had to use `value` column in uuid creation which will ensure distinct uuids.
-  - duplicate rows (~15), so needs to be handled since FHIR resources each have unique UUID
+  - duplicate rows (~15), all the same patient, stay_id, and charttime. Temp solution is to delete the one entry so we can get everything else through...
 - Observation `category` set to d_items `category` (will need to be concept mapped later).
 - Observation `code` is set to d_items itemid and label (again will need to be concept mapped later).
 
