@@ -77,6 +77,8 @@ MedicationAdministration is based on the *emar_detail* table, there will be a se
     2. emar.medication
     3. poe.order_type -> for TPN/IV orders
     4. NULL -> when none of the above are present enter a null flavour for FHIR
+- Duplicate rows. There are currently 3,711 duplicate entries into `emar_detail`, presumabely added through human error at the hospital. 
+  - Duplicates will be filtered out using a group by
 
 Remaining issues/to do:
 - `dose_given` values with free text parse these. About 46,000 to clean up
