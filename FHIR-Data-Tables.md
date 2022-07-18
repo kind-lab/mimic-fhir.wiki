@@ -17,16 +17,28 @@ The FHIR resource content in JSON format. The `fhir` column is used when extract
 A combination of MIMIC tables were mapped to each FHIR resource:
 FHIR Resource | MIMIC Tables
 ---- | ----
-Condition | diagnsosis_icd
-Encounter | admissions, icustays
-Medication | prescriptions
-MedicationAdministration | emar, inputevents
-MedicationRequest | pharmacy
-Observation (more subprofiles will be created) | datetimeevents, chartevents, outputevents
-ObservationLabs | labevents
-ObservationMicro | microbiologyevents
-Patient | patients
-Procedure | procedures_icd, procedureevents
+MimicCondition | diagnsosis_icd
+MimicEncounter | admissions, icustays
+MimicEncounterICU | icu_stays
+MimicMedication | prescriptions, poe
+MimicMedicationAdministration | emar, emar_detail, poe
+MimicMedicationAdministrationICU | inputevents
+MimicMedicationDispense|pharmacy
+MimicMedicationRequest |prescriptions
+MimicLocation| transfers
+MimicObservationChartevents | chartevents
+MimicObservationDatetimeevents |datetimeevents
+MimicObservationOutputevents | outputevents
+MimicObservationLabevents | labevents
+MimicObservationMicroOrg | microbiologyevents
+MimicObservationMicroSusc | microbiologyevents
+MimicObservationMicroTest | microbiologyevents
+MimicOrganization| just BIDMC
+MimicPatient | patients
+MimicProcedure | procedures_icd
+MimicProcedureICU | procedureevents
+MimicSpecimenMicro |microbiologyevents
+MimicSpecimenLab|labevents
 
 
 # FHIR Resource Details
