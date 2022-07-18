@@ -130,6 +130,7 @@ The `labevent_id` was used.
 - Observation `status` set to 'final' for all observations.
 - Observaiton `category` set to 'laboratory' for all observations.
 - The `valueQuantity` uses the `valuenum` column or the split `value` column if the value column only contains numeric and comparators  
+  - ~4,000,000 of ~125,000,000 `value` entries have some letter, so will no be included in `valueQuantity` 
 
 ## MimicObservationMicro(s)
 MIMIC's microbiologyevents table is used to generate the three MimicObservationMicro resources. The three resources are for microbiology tests, organisms, and susceptibility. The structure is test -> organisms -> susceptiblity with the FHIR variables `derivedFrom` pointing to the parent resource and `hasMember` pointing to the child resources.
