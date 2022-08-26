@@ -1,5 +1,17 @@
-# mimic-fhir
-A version of MIMIC-IV-on-FHIR. The scripts and packages in the repository will generate the MIMIC-IV FHIR tables in PostgreSQL, validate in HAPI fhir, and export to ndjson. Before getting started make sure you have MIMIC-IV loaded into your local Postgres or follow this [MIMIC-IV guide](https://github.com/MIT-LCP/mimic-code/tree/main/mimic-iv/buildmimic/postgres) to set it up.
+# Convert MIMIC-IV into FHIR resources
+
+This guide will run through converting data in the MIMIC-IV Clinical Database into resources following the FHIR format. Briefly, we:
+
+1. Convert MIMIC-IV from its original schema into a set of tables with one FHIR resource per row
+2. Export this data as ndjson
+3. Load this data into HAPI FHIR
+4. Validate the FHIR resources match the [MIMIC FHIR profiles](https://github.com/kind-lab/mimic-profiles).
+
+## Prerequisites
+
+Before getting started make sure you have MIMIC-IV loaded into an accessible PostgreSQL database. Follow this [MIMIC-IV guide](https://github.com/MIT-LCP/mimic-code/tree/main/mimic-iv/buildmimic/postgres) to set it up. You will need the `mimic_hosp`, `mimic_icu`, and `mimic_ed` schemas to be present and fully populated with MIMIC-IV data.
+
+Your postgres user will need permission to create schemas and data - the below scripts will create and populate the `fhir_trm` and `fhir_etl` schemas.
 
 ## Quickstart
 1. Clone the repository locally:
