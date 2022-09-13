@@ -94,3 +94,14 @@ The Cloud Function will accomplish the following: (do we want to store these fil
 - Post bundles for validation to the Google Healthcare FHIR Store (cloud function script to post bundles)
 - Log validation errors into a BigQuery table (create table script)
 - Save failed bundles into Cloud Storage for debugging/reprocessing (describe where to point this, based on Cloud Function script)
+
+3. Set up logging using BigQuery
+- First move you current working directory in the terminal to mimic-fhir/gcp/bigquery. Then run the commands to set up the schema and tables:
+
+```sh
+bq mk mimic_fhir_log
+bq query < bundle_pass.sql --use_legacy_sql=false
+bq query < bundle_error.sql --use_legacy_sql=false
+```
+
+
