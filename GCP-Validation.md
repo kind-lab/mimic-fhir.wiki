@@ -1,0 +1,96 @@
+Exploring the GCP healthcare API using the MIMIC-IV on FHIR dataset.
+
+Sources used:
+
+* Create dataset: https://cloud.google.com/healthcare-api/docs/how-tos/datasets
+* Create FHIR store in dataset: https://cloud.google.com/healthcare-api/docs/how-tos/fhir
+* https://cloud.google.com/healthcare-api/docs/how-tos/fhir-import-export
+* Add FHIR implementation guide: https://cloud.google.com/healthcare-api/docs/how-tos/fhir-profiles
+* Allowing Healthcare API access to other GCP services: https://cloud.google.com/healthcare-api/docs/how-tos/permissions-healthcare-api-gcp-products
+
+## Prep GCP
+
+### Enable API
+
+Enable the Healthcare API: https://console.cloud.google.com/healthcare/
+
+This creates a service account for the healthcare API with a name `service-PROJECT_NUMBER@gcp-sa-healthcare.iam.gserviceaccount.com`.
+Project number can be found at this link: https://console.cloud.google.com/iam-admin/settings?project=PROJECT_NAME_HERE
+
+### Define variables
+
+We'll use a few variables throughout
+
+```sh
+export GCP_PROJECT_NUMBER=933327805671
+export GCP_PROJECT_ID=kind-lab
+export GOOGLE_LOCATION=us-central1
+export GOOGLE_BILLING_ACCOUNT=018F0E-B7C984-4695D2
+
+#TBD below
+export GOOGLE_DATASTORE=
+```
+
+
+```sh
+# gcloud beta services identity create --service=healthcare.googleapis.com --project=$GCP_PROJECT_ID
+gcloud projects add-iam-policy-binding ${GCP_PROJECT_ID} \
+  --member=serviceAccount:service-${GCP_PROJECT_NUMBER}@gcp-sa-healthcare.iam.gserviceaccount.com \
+  --role=roles/storage.objectViewer
+```
+
+
+```sh
+# pick the GCP project
+gcloud init
+# create healthcare dataset to host the project
+gcloud healthcare datasets create mimic-iv-fhir-dataset
+# create a FHIR store
+gcloud healthcare fhir-stores create mimic-iv-v2-demo --dataset=mimic-iv-fhir-dataset --version=R4 --enable_update_create
+```
+* when data store is created through UI there is a setting to "Allow update create" which is not on by default... 
+
+
+With the FHIR store created, we'll need to import an IG so we have the custom profiles we need to validate against. Loading the IG is 5 steps:
+1. Add the `global` var to the implementation guide as [described on this page](https://cloud.google.com/healthcare-api/docs/how-tos/fhir-profiles#configure_your_implementation_guide). 
+
+2. Upload IG to the google bucket. Only update StructureDefinition, ValueSets, CodeSystems, and ImplementationGuide
+
+import IG - go to the folder with the IG
+```sh
+gsutil -m cp -r ImplementationGuide-kindlab.fhir.mimic.json "StructureDefinition*.json" "ValueSet*.json" "CodeSystem*.json" gs://mimic-fhir/mimic-iv-on-fhir-ig/
+gcloud healthcare fhir-stores import gcs mimic-iv-v2-demo \
+  --dataset=mimic-iv-fhir-dataset \
+  --gcs-uri='gs://mimic-fhir/mimic-iv-on-fhir-ig/*' \
+  --content-structure=resource-pretty
+```
+
+3. Now repeat steps 1-2 for the dependencies of the IG. In our case there is US Core, UV Bulk Data, and the VSAC IG.
+- [US Core](http://hl7.org/fhir/us/core/STU4/package.tgz) IG
+- [UV Bulk Data](https://simplifier.net/packages/hl7.fhir.uv.bulkdata/1.0.1) - will need to login to simplifier to download
+- [VSAC](https://simplifier.net/packages/us.nlm.vsac/0.3.0/~introduction) - will need to login to simplifier to download
+
+4. Enable the implementation guide
+
+```sh
+curl -X PATCH -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" -H "Content-Type: application/fhir+json; charset=utf-8" --data '{"validationConfig": {"enabledImplementationGuides":["http://fhir.mimic.mit.edu/ImplementationGuide/kindlab.fhir.mimic"], "disableProfileValidation": false}}' "https://healthcare.googleapis.com/v1beta1/projects/$GCP_PROJECT/locations/$GOOGLE_LOCATION/datasets/$GOOGLE_DATASET/fhirStores/$GOOGLE_DATASTORE?updateMask=validationConfig" 
+```
+
+
+## Import data into the FHIR Store
+The default import function for the FHIR Store does not have validation. We'll need to set up a pub/sub service to work as a queue for all the FHIR bundles being inserted into the FHIR Store.
+
+1. Setting up Pub/Sub 
+
+Create a topic for your pub/sub:
+
+```sh
+gcloud pubsub topics create mimic-fhir-bundles
+```
+
+2. Create Cloud Function to respond to Topic and insert bundles into Healthcare FHIR Store. Whenever a bundle is posted to the Topic it will be processed by the Cloud Function.
+
+The Cloud Function will accomplish the following: (do we want to store these files in the mimic-fhir repo?)
+- Post bundles for validation to the Google Healthcare FHIR Store (cloud function script to post bundles)
+- Log validation errors into a BigQuery table (create table script)
+- Save failed bundles into Cloud Storage for debugging/reprocessing (describe where to point this, based on Cloud Function script)
