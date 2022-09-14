@@ -52,7 +52,7 @@ gcloud healthcare fhir-stores create mimic-iv-v2-demo --dataset=mimic-iv-fhir-da
 ```
 * when data store is created through UI there is a setting to "Allow update create" which is not on by default... 
 
-
+### Import Implementation Guide(s)
 With the FHIR store created, we'll need to import an IG so we have the custom profiles we need to validate against. Loading the IG is 5 steps:
 1. Add the `global` var to the implementation guide as [described on this page](https://cloud.google.com/healthcare-api/docs/how-tos/fhir-profiles#configure_your_implementation_guide). 
 
@@ -82,15 +82,15 @@ curl -X PATCH -H "Authorization: Bearer $(gcloud auth application-default print-
 ## Import data into the FHIR Store
 The default import function for the FHIR Store does not have validation. We'll need to set up a pub/sub service to work as a queue for all the FHIR bundles being inserted into the FHIR Store.
 
-1. Setting up Pub/Sub 
+### Setting up Pub/Sub 
 
 - Create a topic for your pub/sub:
 
 ```sh
 gcloud pubsub topics create mimic-fhir-bundles
 ```
-
-2. Create Cloud Function to respond to Topic and insert bundles into Healthcare FHIR Store. Whenever a bundle is posted to the Topic it will be processed by the Cloud Function.
+### Configuring Cloud Functions
+Create Cloud Function to respond to Topic and insert bundles into Healthcare FHIR Store. Whenever a bundle is posted to the Topic it will be processed by the Cloud Function.
 
 - The Cloud Function will accomplish the following: 
   - Post bundles for validation to the Google Healthcare FHIR Store (cloud function script to post bundles)
@@ -111,7 +111,7 @@ gcloud functions deploy bundler \
   - This follows the documentation for [Python pubsub cloud functions](https://cloud.google.com/functions/docs/tutorials/pubsub#functions-deploy-command-python)
 
 
-3. Set up logging using BigQuery
+### Set up logging using BigQuery
 - First move your current working directory in the terminal to mimic-fhir/gcp/bigquery. Then run the commands to set up the schema and tables:
 
 ```sh
@@ -119,14 +119,55 @@ bq mk mimic_fhir_log
 bq query < bundle_pass.sql --use_legacy_sql=false
 bq query < bundle_error.sql --use_legacy_sql=false
 ```
+- The bundle_error table will include: 
 
-4. Start validation from py_mimic_fhir
+column | description
+--- | ---
+logtime | time the error was logged
+bundle_group | bundle group name (lab, medication etc)
+bundle_id | A unqiue id that is a combination of the bungle_group and a random UUID4
+bundler_dir | The location in Cloud Storage where the errors are written.
+error_text | The main error message from the Healthcare API
+error_diagnostics | A longer explanation of the error
+error_expression | The element location the error occurred in the resource
+
+- The bundle_pass table will include: 
+
+column | description
+--- | ---
+logtime | Time the bundle validation results were logged
+patient_id | Patient identifier from mimic-fhir
+bundle_group | bundle group name (lab, medication etc)
+bundle_id | A unqiue id that is a combination of the bungle_group and a random UUID4
+bundler_dir | The location in Cloud Storage where the errors are written.
+starttime | Time the bundle validation request was sent
+endtime | Time the Healthcare API responded with a successful validation
+
+### Run validation with py_mimic_fhir
 - Update your .env file to specify "GCP" as the VALIDATOR environment variable
   - Run `source .env` to update your environment variables
 - Run py_mimic_fhir validation!
   - `py_mimic_fhir validate --num_patients=10 --num_cores=7`
   - num_patients: Select how many patients you want to validate
   - num_cores: Select cores at max to be one less than your computer's max cores (or everything will get really slow on your computer)
+
+### Check results of FHIR validation
+- Check BigQuery Tables. Some useful queries below:
+  - Bundle errors: `SELECT * FROM `kind-lab.mimic_fhir_log.bundle_error;`
+  - Bundles that passed validation:
+    - Full table: `SELECT * FROM `kind-lab.mimic_fhir_log.bundle_pass;`
+    - Summary of validation run: 
+```sh
+SELECT 
+  bundle_dir, 
+  MAX(endtime)-MIN(starttime) AS deltaT, 
+  COUNT(DISTINCT patient_id) AS pat_count,
+  COUNT(DISTINCT CONCAT(patient_id, '-',bundle_group) ) AS bundle_count, 
+  COUNT(bundle_id) AS total_bundles_posted
+FROM `kind-lab.mimic_fhir_log.bundle_pass`
+GROUP BY bundle_dir
+```
+- Check Cloud Storage to dive deeper into the 
 
 
 
