@@ -84,7 +84,7 @@ The default import function for the FHIR Store does not have validation. We'll n
 
 1. Setting up Pub/Sub 
 
-Create a topic for your pub/sub:
+- Create a topic for your pub/sub:
 
 ```sh
 gcloud pubsub topics create mimic-fhir-bundles
@@ -92,31 +92,42 @@ gcloud pubsub topics create mimic-fhir-bundles
 
 2. Create Cloud Function to respond to Topic and insert bundles into Healthcare FHIR Store. Whenever a bundle is posted to the Topic it will be processed by the Cloud Function.
 
-The Cloud Function will accomplish the following: 
-- Post bundles for validation to the Google Healthcare FHIR Store (cloud function script to post bundles)
-- Log validation errors into a BigQuery table (create table script)
-- Save failed bundles into Cloud Storage for debugging/reprocessing (describe where to point this, based on Cloud Function script)
+- The Cloud Function will accomplish the following: 
+  - Post bundles for validation to the Google Healthcare FHIR Store (cloud function script to post bundles)
+  - Log validation errors into a BigQuery table (create table script)
+  - Save failed bundles into Cloud Storage for debugging/reprocessing (describe where to point this, based on Cloud Function script)
 
-Create the Cloud Function:
-- First navigate your terminal to the mimic-fhir/gcp/functions folder. Then run the following command to create the cloud function
+- Create the Cloud Function:
+  - First navigate your terminal to the mimic-fhir/gcp/functions folder. Then run the following command to create the cloud function:
 ```sh
-gcloud functions deploy python-pubsub-function \
+gcloud functions deploy bundler \
 --gen2 \
 --runtime=python39 \
 --region=$GOOGLE_LOCATION \
 --source=. \
---entry-point=subscribe \
---trigger-topic=mimic-fhir-bundles
+--entry-point=bundler \
+--trigger-topic=$GOOGLE_TOPIC
 ```
+  - This follows the documentation for [Python pubsub cloud functions](https://cloud.google.com/functions/docs/tutorials/pubsub#functions-deploy-command-python)
 
 
 3. Set up logging using BigQuery
-- First move you current working directory in the terminal to mimic-fhir/gcp/bigquery. Then run the commands to set up the schema and tables:
+- First move your current working directory in the terminal to mimic-fhir/gcp/bigquery. Then run the commands to set up the schema and tables:
 
 ```sh
 bq mk mimic_fhir_log
 bq query < bundle_pass.sql --use_legacy_sql=false
 bq query < bundle_error.sql --use_legacy_sql=false
 ```
+
+4. Start validation from py_mimic_fhir
+- Update your .env file to specify "GCP" as the VALIDATOR environment variable
+  - Run `source .env` to update your environment variables
+- Run py_mimic_fhir validation!
+  - `py_mimic_fhir validate --num_patients=10 --num_cores=7`
+  - num_patients: Select how many patients you want to validate
+  - num_cores: Select cores at max to be one less than your computer's max cores (or everything will get really slow on your computer)
+
+
 
 
