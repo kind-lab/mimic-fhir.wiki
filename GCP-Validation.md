@@ -167,7 +167,9 @@ SELECT
 FROM `kind-lab.mimic_fhir_log.bundle_pass`
 GROUP BY bundle_dir
 ```
-- Check Cloud Storage to dive deeper into the 
+- Check Cloud Storage to dive deeper into any errors
+  - From BigQuery you can find the name of the directory from bundle_dir to find the spot in Cloud Storage
+  - Open specific bundle_id file and investigate the issue further
 
 
 
