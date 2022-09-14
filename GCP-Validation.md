@@ -22,13 +22,15 @@ Project number can be found at this link: https://console.cloud.google.com/iam-a
 We'll use a few variables throughout
 
 ```sh
-export GCP_PROJECT_NUMBER=933327805671
-export GCP_PROJECT_ID=kind-lab
-export GOOGLE_LOCATION=us-central1
-export GOOGLE_BILLING_ACCOUNT=018F0E-B7C984-4695D2
+export GCP_PROJECT_NUMBER=<project number>
+export GCP_PROJECT_ID=<project id>
+export GOOGLE_LOCATION=<project location>
+export GOOGLE_BILLING_ACCOUNT=<billing account info>
 
 #TBD below
-export GOOGLE_DATASTORE=
+export GOOGLE_DATASET=mimic-iv-fhir-dataset
+export GOOGLE_DATASTORE=mimic-iv-fhir-demo
+export GOOGLE_TOPIC=mimic-fhir-bundles
 ```
 
 
@@ -90,10 +92,23 @@ gcloud pubsub topics create mimic-fhir-bundles
 
 2. Create Cloud Function to respond to Topic and insert bundles into Healthcare FHIR Store. Whenever a bundle is posted to the Topic it will be processed by the Cloud Function.
 
-The Cloud Function will accomplish the following: (do we want to store these files in the mimic-fhir repo?)
+The Cloud Function will accomplish the following: 
 - Post bundles for validation to the Google Healthcare FHIR Store (cloud function script to post bundles)
 - Log validation errors into a BigQuery table (create table script)
 - Save failed bundles into Cloud Storage for debugging/reprocessing (describe where to point this, based on Cloud Function script)
+
+Create the Cloud Function:
+- First navigate your terminal to the mimic-fhir/gcp/functions folder. Then run the following command to create the cloud function
+```sh
+gcloud functions deploy python-pubsub-function \
+--gen2 \
+--runtime=python39 \
+--region=$GOOGLE_LOCATION \
+--source=. \
+--entry-point=subscribe \
+--trigger-topic=mimic-fhir-bundles
+```
+
 
 3. Set up logging using BigQuery
 - First move you current working directory in the terminal to mimic-fhir/gcp/bigquery. Then run the commands to set up the schema and tables:
