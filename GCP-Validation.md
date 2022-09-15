@@ -100,7 +100,7 @@ Create Cloud Function to respond to Topic and insert bundles into Healthcare FHI
 - Create the Cloud Function:
   - First navigate your terminal to the mimic-fhir/gcp/functions folder. Then run the following command to create the cloud function:
 ```sh
-gcloud functions deploy bundler \
+gcloud beta functions deploy bundler \
 --gen2 \
 --runtime=python39 \
 --region=$GOOGLE_LOCATION \
