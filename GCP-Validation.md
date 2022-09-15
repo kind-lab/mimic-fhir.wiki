@@ -27,10 +27,10 @@ export GCP_PROJECT_ID=<project id>
 export GOOGLE_LOCATION=<project location>
 export GOOGLE_BILLING_ACCOUNT=<billing account info>
 
-#TBD below
 export GOOGLE_DATASET=mimic-iv-fhir-dataset
 export GOOGLE_DATASTORE=mimic-iv-fhir-v2-demo
 export GOOGLE_TOPIC=mimic-fhir-bundles
+export GOOGLE_IG_FOLDER='gs://mimic-fhir/implementation-guides/mimic-iv-on-fhir-ig/'
 ```
 
 
@@ -46,36 +46,42 @@ gcloud projects add-iam-policy-binding ${GCP_PROJECT_ID} \
 # pick the GCP project
 gcloud init
 # create healthcare dataset to host the project
-gcloud healthcare datasets create mimic-iv-fhir-dataset
+gcloud healthcare datasets create $GOOGLE_DATASET
 # create a FHIR store
-gcloud healthcare fhir-stores create mimic-iv-v2-demo --dataset=mimic-iv-fhir-dataset --version=R4 --enable_update_create
+gcloud healthcare fhir-stores create $GOOGLE_DATASTORE --dataset=$GOOGLE_DATASET --version=R4 --enable-update-create
 ```
 * when data store is created through UI there is a setting to "Allow update create" which is not on by default... 
 
 ### Import Implementation Guide(s)
 With the FHIR store created, we'll need to import an IG so we have the custom profiles we need to validate against. Loading the IG is 5 steps:
-1. Add the `global` var to the implementation guide as [described on this page](https://cloud.google.com/healthcare-api/docs/how-tos/fhir-profiles#configure_your_implementation_guide). 
+1. Add the `global` var to the implementation guide json file as [described on this page](https://cloud.google.com/healthcare-api/docs/how-tos/fhir-profiles#configure_your_implementation_guide). 
+- Effectively you are adding a list of all the profiles with the FHIR resource type
+```sh
+"global": [
+  {
+    "type": "Patient",
+    "profile": "http://mimic.mit.edu/fhir/StructureDefinition/mimic-patient"
+  },
+...    
+]
+```
 
 2. Upload IG to the google bucket. Only update StructureDefinition, ValueSets, CodeSystems, and ImplementationGuide
 
-import IG - go to the folder with the IG
+import IG - go to the folder with the IG (ie mimic-profiles/output after generating the IG with the publisher)
 ```sh
-gsutil -m cp -r ImplementationGuide-kindlab.fhir.mimic.json "StructureDefinition*.json" "ValueSet*.json" "CodeSystem*.json" gs://mimic-fhir/mimic-iv-on-fhir-ig/
-gcloud healthcare fhir-stores import gcs mimic-iv-v2-demo \
-  --dataset=mimic-iv-fhir-dataset \
-  --gcs-uri='gs://mimic-fhir/mimic-iv-on-fhir-ig/*' \
+gsutil -m cp -r ImplementationGuide-kindlab.fhir.mimic.json "StructureDefinition*.json" "ValueSet*.json" "CodeSystem*.json" $GOOGLE_IG_FOLDER
+
+gcloud healthcare fhir-stores import gcs $GOOGLE_DATASTORE \
+  --dataset=$GOOGLE_DATASET \
+  --gcs-uri=${GOOGLE_IG_FOLDER}* \
   --content-structure=resource-pretty
 ```
 
-3. Now repeat steps 1-2 for the dependencies of the IG. In our case there is US Core, UV Bulk Data, and the VSAC IG.
-- [US Core](http://hl7.org/fhir/us/core/STU4/package.tgz) IG
-- [UV Bulk Data](https://simplifier.net/packages/hl7.fhir.uv.bulkdata/1.0.1) - will need to login to simplifier to download
-- [VSAC](https://simplifier.net/packages/us.nlm.vsac/0.3.0/~introduction) - will need to login to simplifier to download
-
-4. Enable the implementation guide
+3. Enable the implementation guide
 
 ```sh
-curl -X PATCH -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" -H "Content-Type: application/fhir+json; charset=utf-8" --data '{"validationConfig": {"enabledImplementationGuides":["http://fhir.mimic.mit.edu/ImplementationGuide/kindlab.fhir.mimic"], "disableProfileValidation": false}}' "https://healthcare.googleapis.com/v1beta1/projects/$GCP_PROJECT/locations/$GOOGLE_LOCATION/datasets/$GOOGLE_DATASET/fhirStores/$GOOGLE_DATASTORE?updateMask=validationConfig" 
+curl -X PATCH -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" -H "Content-Type: application/fhir+json; charset=utf-8" --data '{"validationConfig": {"enabledImplementationGuides":["http://mimic.mit.edu/fhir/ImplementationGuide/kindlab.fhir.mimic"], "disableProfileValidation": false}}' "https://healthcare.googleapis.com/v1beta1/projects/$GCP_PROJECT/locations/$GOOGLE_LOCATION/datasets/$GOOGLE_DATASET/fhirStores/$GOOGLE_DATASTORE?updateMask=validationConfig" 
 ```
 
 
