@@ -29,7 +29,7 @@ export GOOGLE_BILLING_ACCOUNT=<billing account info>
 
 #TBD below
 export GOOGLE_DATASET=mimic-iv-fhir-dataset
-export GOOGLE_DATASTORE=mimic-iv-fhir-demo
+export GOOGLE_DATASTORE=mimic-iv-fhir-v2-demo
 export GOOGLE_TOPIC=mimic-fhir-bundles
 ```
 
