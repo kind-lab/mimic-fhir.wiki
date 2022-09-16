@@ -104,7 +104,7 @@ Create Cloud Function to respond to Topic and insert bundles into Healthcare FHI
   - Save failed bundles into Cloud Storage for debugging/reprocessing (describe where to point this, based on Cloud Function script)
 
 - Create the Cloud Function:
-  - First navigate your terminal to the mimic-fhir/gcp/functions folder. Then run the following command to create the cloud function:
+  - First navigate your terminal to the mimic-fhir/gcp/functions/bundle_processor folder. Then run the following command to create the cloud function:
 ```sh
 gcloud functions deploy bundle_processor \
 --runtime=python39 \
