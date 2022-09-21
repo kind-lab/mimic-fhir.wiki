@@ -1,3 +1,5 @@
+### Renaming URL
+
 To rename the URL across all of the MIMIC FHIR files use sed:
 
 `find . -type f -exec sed -i 's/mimic.mit.edu\/fhir/mimic.mit.edu\/fhir\/mimic/g' {} +`
