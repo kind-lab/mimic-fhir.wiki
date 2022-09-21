@@ -18,6 +18,7 @@ Apply this to both the mimic-fhir and mimic-profiles repos
   - `psql -d mimic_demo -f create_fhir_tables.sql`
 2. Update terminology
   - Need to create terminology for everything, so run create_fhir_terminology.sql on full mimic db
+    - `psql -d mimic -f create_fhir_terminology.sql`
   - `py_mimic_fhir terminology --version=2.0` ***
     - Need to update .env to point DBNAME='mimic'
     - Run source.env
