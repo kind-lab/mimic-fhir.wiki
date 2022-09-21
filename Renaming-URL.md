@@ -24,14 +24,15 @@ Apply this to both the mimic-fhir and mimic-profiles repos
     - Run source.env
 3. Generate updated IG from mimic-profiles
   - `./_genonce.sh`
-4. Update IG on Google Healthcare API
-  - Follow the [Import Implementation Guide](https://github.com/kind-lab/mimic-fhir/wiki/GCP-Validation) walkthrough
-  - Remember to CURL to update the IG, update IG name to include the new url
-5. Create a new FHIR Store
-  - To avoid conflicts in the resources it's suggested to create a new FHIR Store
+4. Create a new FHIR Store
+  - To avoid conflicts in the resources/profiles it's suggested to create a new FHIR Store
   - `gcloud healthcare fhir-stores create $GOOGLE_DATASTORE --dataset=$GOOGLE_DATASET --version=R4 --enable-update-create`
     - GOOGLE_DATASTORE=<new fhir store name>
     - GOOGLE_DATASET=mimic-iv-on-fhir-dataset
+5. Update IG on Google Healthcare API
+  - Follow the [Import Implementation Guide](https://github.com/kind-lab/mimic-fhir/wiki/GCP-Validation) walkthrough
+  - Remember to CURL to update the IG, update IG name to include the new url
+
 6. Validate/populate mimic-fhir FHIR Store
   - make sure .env file in mimic-fhir repo updated with
     - DBNAME_MIMIC='mimic_demo'
