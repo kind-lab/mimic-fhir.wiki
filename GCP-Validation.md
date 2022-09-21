@@ -71,7 +71,8 @@ With the FHIR store created, we'll need to import an IG so we have the custom pr
 import IG - go to the folder with the IG (ie mimic-profiles/output after generating the IG with the publisher)
 ```sh
 gsutil -m cp -r ImplementationGuide-kindlab.fhir.mimic.json "StructureDefinition*.json" "ValueSet*.json" "CodeSystem*.json" $GOOGLE_IG_FOLDER
-
+```
+```sh
 gcloud healthcare fhir-stores import gcs $GOOGLE_DATASTORE \
   --dataset=$GOOGLE_DATASET \
   --gcs-uri=${GOOGLE_IG_FOLDER}* \
