@@ -20,7 +20,7 @@ Apply this to both the mimic-fhir and mimic-profiles repos
     - Need to update .env to point DBNAME='mimic'
     - Run source.env
 3. Generate updated IG from mimic-profiles
-  - `./_genonce.sh'
+  - `./_genonce.sh`
 4. Validate/populate mimic-fhir FHIR Store
   - make sure .env file in mimic-fhir repo updated with
     - DBNAME='mimic_demo'
