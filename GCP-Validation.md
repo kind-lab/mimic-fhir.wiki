@@ -66,7 +66,7 @@ With the FHIR store created, we'll need to import an IG so we have the custom pr
 ]
 ```
 
-2. Upload IG to the google bucket. Only update StructureDefinition, Valuecurl -X PATCH -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" -H "Content-Type: application/fhir+json; charset=utf-8" --data '{"validationConfig": {"enabledImplementationGuides":["http://mimic.mit.edu/fhir/mimic/ImplementationGuide/kindlab.fhir.mimic"], "disableProfileValidation": false}}' "https://healthcare.googleapis.com/v1beta1/projects/$GCP_PROJECT/locations/$GOOGLE_LOCATION/datasets/$GOOGLE_DATASET/fhirStores/$GOOGLE_DATASTORE?updateMask=validationConfig" Sets, CodeSystems, and ImplementationGuide
+2. Upload IG to the google bucket. Only update StructureDefinition, ValueSets, CodeSystems, and ImplementationGuide
 
 import IG - go to the folder with the IG (ie mimic-profiles/output after generating the IG with the publisher)
 ```sh
