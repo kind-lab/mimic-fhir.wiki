@@ -20,13 +20,13 @@ Apply this to both the mimic-fhir and mimic-profiles repos
   - Need to create terminology for everything, so run create_fhir_terminology.sql on full mimic db
     - `psql -d mimic -f create_fhir_terminology.sql`
   - `py_mimic_fhir terminology --version=2.0` ***
-    - Need to update .env to point DBNAME='mimic'
+    - Need to update .env to point DBNAME_MIMIC='mimic'
     - Run source.env
 3. Generate updated IG from mimic-profiles
   - `./_genonce.sh`
 4. Validate/populate mimic-fhir FHIR Store
   - make sure .env file in mimic-fhir repo updated with
-    - DBNAME='mimic_demo'
+    - DBNAME_MIMIC='mimic_demo'
     - FHIR_VALIDATOR='GCP'
     - Run source .env
   - Using Google Healthcare API: `py_mimic_fhir validate --num_patients=100 --init`
