@@ -21,6 +21,7 @@ Set some environment variables:
 ```sh
 export GOOGLE_LOCATION=us-central1
 export GOOGLE_TOPIC='patient-everything'
+export GCP_BUCKET=mimic-fhir
 ```
 
 #### Setting up PubSub
@@ -49,13 +50,27 @@ gcloud functions deploy patient_everything \
 --trigger-topic=$GOOGLE_TOPIC
 ```
 
-### Setting up logging
+#### Setting up logging
 ```sh
 bq mk -f=true mimic_fhir_log
 bq query < pat_everything_pass.sql --use_legacy_sql=false
 bq query < pat_everything_error.sql --use_legacy_sql=false
 ```
 
+#### Running patient-everything from py_mimic_fhir
+Send the command:
+```sh
+py_mimic_fhir export --patient_bundle --num_patients=10 --resources='Patient,Encounter,Condition' --count=100
+```
+Where:
+Argument | Default | Description
+---|---|---
+patient_bundle | false | a flag to set export to patient-everything 
+num_patients | 1 | Sets the number of patients to export
+resources | Patient,Encounter,Condition,Procedure | A comma separated list of all the resource types to export
+count | 100 | The size of the page returned from the fhir server (for pagination)
+
+
 
 #### Storage Notes
-
+The final bundles will be sent to Cloud Storage at $GCP_BUCKET/patient-everything/[patient_id]-[current_time]
