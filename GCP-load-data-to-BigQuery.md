@@ -58,6 +58,9 @@ bq query < bq_create_fhir_tables.sql --use_legacy_sql=false
 Load the data from Cloud Storage into BigQuery.
 
 Use the shell script:
+```sh
+./bq_load_fhir_tables
+```
 
 The script is a bq load command for each table:
 ```sh 
