@@ -7,35 +7,59 @@ Steps hopefully:
 
 For this work we will be migrating the mimic-fhir demo data, but this workflow could be extended to the full data
 
-
-## Dump Data out of PostgresSQL
-Use `pg_dump`
-
-Dump one table:
+Set up some environment variables first:
 ```sh
-pg_dump -d mimic_demo --table mimic_fhir.<tablename> --data-only --column-inserts | sed -E '/(^(SET|SELECT|--))|(^$)/d' > output.dmp
+export OUTPUT_DIR = <path to out CSVs>
+export GS_CSV_PATH = <cloud storage bucket path ie gs://some/path>
 ```
-Need SED line to remove extra SET, SELECT, comments, and blank lines
+- OUTPUT_DIR must include trailing slash (ie /path/to/file/)
 
-OR
-use COPY TO:
+
+## Copy data out of PostgresSQL into CSV
+
+
+
+Then run the CSV generation script:
 ```sh
-COPY mimic_fhir.<table> TO '<path>/<table>.csv' CSV;
+psql -d mimic_demo --set output_dir=$OUTPUT_DIR -f psql_export_fhir_to_csv.sql
 ```
 
-Dump whole schema: 
+## Upload CSVs to Cloud Storage
+```sh
+gsutil -m cp -r $OUTPUT_DIR/* $GS_CSV_PATH
+```
+- this step will take ~5-10 minutes due to the size of chartevents/labevents
+- look into enabling parallel_composite_upload_threshold
+  - update in .boto configuration file
 
 ## Load data into BigQuery
 First create the schema
 ```sh
 bq mk mimic_fhir
 ```
-## Upload CSV data to Google Cloud Storage
-- Create a folder
-- Upload all CSVs to the folder
 
-## Import into BigQuery
+## Create mimic_fhir schema in BigQuery
 - Create table in Bigquery
   - may need to modify datatypes
   - UUID -> STRING
   - JSONB -> STRUCT
+
+Create schema first:
+```sh
+bq mk mimic_fhir
+```
+
+Then generate tables:
+```sh
+bq query < bq_create_fhir_tables.sql --use_legacy_sql=false
+```
+
+## Load data into BigQuery
+Load the data from Cloud Storage into BigQuery.
+
+Use the shell script:
+
+The script is a bq load command for each table:
+```sh 
+bq load --source_format=CSV mimic_fhir.<table> $GS_CSV_PATH/<table>.csv
+```
