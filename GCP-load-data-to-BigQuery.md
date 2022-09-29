@@ -46,7 +46,7 @@ Use the shell script:
 ./bq_load_fhir_tables
 ```
 
-The script is a bq load command for each table:
+The script is a series of bq load command for each table. An example load command would be:
 ```sh 
 bq load --source_format=CSV mimic_fhir.<table> $GS_CSV_PATH/<table>.csv
 ```
