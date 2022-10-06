@@ -14,7 +14,7 @@ There are three modes:
     - `--patient_bundle` flag to export patient-everything bundles from GCP
     - `--num_patients` specifies the number of patients to export patient-everything bundles
     - `--count` specifies number of resources allowed per page of patient-everything request
-    - `--resource_types` specifies resource types to be included in patient-everything bundles
+    - `--resource_types` specifies resource types to be included in patient-everything bundles. Comma separated list
     - `--ndjson_by_patient` flag to export NDJSON by patient for Postgres
 3. `terminology` - Generate CodeSystems and ValueSets for the latest MIMIC version
     - `--version` specifies the version of the terminology. This should be synced up with the MIMIC-IV version
