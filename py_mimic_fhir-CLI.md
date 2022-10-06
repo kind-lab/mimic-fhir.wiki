@@ -11,6 +11,11 @@ There are three modes:
     - `--cores` allows the user to specify how many cores to use in parallel processing, default to single core
 2. `export` - Allows the user to export resources to file. 
     - `--export_limit` specifies the limit of resources exported. If not specified will export all resources.
+    - `--patient_bundle` flag to export patient-everything bundles from GCP
+    - `--num_patients` specifies the number of patients to export patient-everything bundles
+    - `--count` specifies number of resources allowed per page of patient-everything request
+    - `--resource_types` specifies resource types to be included in patient-everything bundles
+    - `--ndjson_by_patient` flag to export NDJSON by patient for Postgres
 3. `terminology` - Generate CodeSystems and ValueSets for the latest MIMIC version
     - `--version` specifies the version of the terminology. This should be synced up with the MIMIC-IV version
     - `--status` specifies the status either as draft or complete. Defaults to draft
@@ -36,13 +41,23 @@ Along with the main arguments that the user enters, there are expected environme
 | --sqluser | SQLUSER | The SQL database username |
 | --sqlpass | SQLPASS | The SQL database password |
 | --dbname_mimic | DBNAME_MIMIC | The name of the mimic database locally |
-| --dbhost | DBHOST | Where the database is hosted (typically localhost) |
+| --host | DBHOST | Where the database is hosted (typically localhost) |
+| --port | PGPORT | Which port the database is located on|
 | --fhir_server | FHIR_SERVER | The fhir server, in our case HAPI |
 | --output_path | MIMIC_JSON_PATH | The output path for exported resources |
 | --log_path | MIMIC_FHIR_LOG_PATH | The path to the log files |
 | --dbname_hapi | DBNAME_HAPI | The name of the hapi database locally |
 | --terminology_path | MIMIC_TERMINOLOGY_PATH | The directory to output terminology to |
 | --err_path | MIMIC_FHIR_LOG_PATH | The directory for logs to be stored |
+| --gcp_project | GCP_PROJECT | The GCP Project name|
+| --gcp_topic | GCP_TOPIC | The GCP topic name to submit bundles to|
+| --gcp_location | GCP_LOCATION | The GCP location of services|
+| --gcp_bucket | GCP_BUCKET | The Google Cloud Storage bucket where bundle errors can be logged|
+| --gcp_dataset | GCP_DATASET | Google Healthcare API dataset|
+| --gcp_fhirstore | GCP_FHIRSTORE | Google Healthcare API FHIR store|
+| --gcp_export_folder | GCP_EXPORT_FOLDER | Google Cloud Storage folder to export resources to|
+| --validator | FHIR_VALIDATOR | FHIR Validator being used. One of HAPI, GCP, or JAVA|
+| --db_mode | BD_MODE | Database mode, either Postgres or BigQuery|
 
 ## Debug arguments
 Currently logging will be write to both the log file and stdout.
