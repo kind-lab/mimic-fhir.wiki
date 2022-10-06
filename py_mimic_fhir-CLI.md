@@ -29,6 +29,8 @@ A couple example calls:
 - Validate in parallel: `py_mimic_fhir validate --num_patients=40 --cores=4`
 - Export all: `py_mimic_fhir export`
 - Export limited amount: `py_mimic_fhir export --export_limit 1`
+- Export patient-everything: `py_mimic_fhir export --patient_bundle --num_patients=100 --resource_types='Patient,Encounter,Condition'`
+- Export ndjson by patient: `py_mimic_fhir export --ndjson_by_patient`
 - Terminology generation call: `py_mimic_fhir terminology --version 0.4 --status complete`
 - Terminology post call: `py_mimic_fhir terminology --post`
 - Terminology generate and post call: `py_mimic_fhir terminology --generate_and_post --version 0.4`
