@@ -105,12 +105,12 @@ Create Cloud Function to respond to Topic and insert bundles into Healthcare FHI
   - Save failed bundles into Cloud Storage for debugging/reprocessing (describe where to point this, based on Cloud Function script)
 
 - Create the Cloud Function:
-  - First navigate your terminal to the mimic-fhir/gcp/functions/bundle_processor folder. Then run the following command to create the cloud function:
+  - From the main directory of the mimic-fhir repo run the following command to create the cloud function:
 ```sh
 gcloud functions deploy bundle_processor \
 --runtime=python39 \
 --region=$GOOGLE_LOCATION \
---source=. \
+--source= gcp/functions/bundle_processor \
 --entry-point=bundler \
 --trigger-topic=$GOOGLE_TOPIC
 ```
@@ -118,12 +118,12 @@ gcloud functions deploy bundle_processor \
 
 
 ### Set up logging using BigQuery
-- First move your current working directory in the terminal to mimic-fhir/gcp/bigquery. Then run the commands to set up the schema and tables:
+- From the main directory of the mimic-fhir repo run the commands to set up the schema and tables:
 
 ```sh
 bq mk mimic_fhir_log
-bq query < bundle_pass.sql --use_legacy_sql=false
-bq query < bundle_error.sql --use_legacy_sql=false
+bq query < gcp/bigquery/bundle_pass.sql --use_legacy_sql=false
+bq query < gcp/bigquery/bundle_error.sql --use_legacy_sql=false
 ```
 - The bundle_error table will include: 
 
