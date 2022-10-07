@@ -110,7 +110,7 @@ Create Cloud Function to respond to Topic and insert bundles into Healthcare FHI
 gcloud functions deploy bundle_processor \
 --runtime=python39 \
 --region=$GOOGLE_LOCATION \
---source= gcp/functions/bundle_processor \
+--source=gcp/functions/bundle_processor/. \
 --entry-point=bundler \
 --trigger-topic=$GOOGLE_TOPIC
 ```
