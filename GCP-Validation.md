@@ -112,7 +112,8 @@ gcloud functions deploy bundle_processor \
 --region=$GOOGLE_LOCATION \
 --source=gcp/functions/bundle_processor/. \
 --entry-point=bundler \
---trigger-topic=$GOOGLE_TOPIC
+--trigger-topic=$GOOGLE_TOPIC \
+--timeout=300
 ```
   - This follows the documentation for [Python pubsub cloud functions](https://cloud.google.com/functions/docs/tutorials/pubsub#functions-deploy-command-python)
 
