@@ -32,10 +32,9 @@ The demo generation always starts first with the generation of the updated MIMIC
 - Generate MIMIC-IV demo in postgres following the [buildmimic](https://github.com/MIT-LCP/mimic-code/tree/main/mimic-iv/buildmimic/postgres) directions
   - The only change to the buildmimic code for the MacBook is adding the `-p 5434` so it builds in the SSD
   - Reminder to use the `mimic_demo` database when connecting psql (don't want to overwrite the wrong DB)
-- The MIMIC-IV-ED data does not have an explicit demo, so we will have to take a subset of subjects into the demo. 
-  - Download data for [MIMIC-IV-ED](https://physionet.org/content/mimic-iv-ed/2.2/) from Physionet.
+- The MIMIC-IV-ED data does not have an explicit demo, download from GCP until it's ready on Physionet.
   - Generate MIMIC-IV-ED in postgres following the [ED buildmimic](https://github.com/MIT-LCP/mimic-code/tree/main/mimic-iv-ed/buildmimic/postgres) directions
-  - Now filter down to the demo patients with the script "DDDDDDDDDDDDDDDDDD"
+
 Now that the MIMIC-IV and MIMIC-IV-ED demo databases are created on the SSD, we can proceed on to the MIMIC-IV-on-FHIR generation.
 - Open a terminal and navigate to the [sql folder](https://github.com/kind-lab/mimic-fhir/tree/main/sql) in the mimic-fhir repo
 - Create mimic-fhir in postgres: `psql -d mimic_demo -p 5434 -f create.sql`
