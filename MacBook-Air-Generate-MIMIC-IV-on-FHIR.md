@@ -21,6 +21,9 @@ Now that the MIMIC-IV and MIMIC-IV-ED databases are created on the SSD, we can p
 - Create mimic-fhir in postgres: `psql -d mimic -p 5434 -f create.sql`
   - Typically this has taken 48-72 hours (mainly due to chartevents and labevents)
 
+The final step is exporting the resources to ndjson format. Run the following command from the terminal:
+- `psql -d mimic -p 5434 create_fhir_jsons.sql`
+
 
 
 ## Demo Generation
